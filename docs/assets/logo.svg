@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="name">
+  <title id="name">TabTidy</title>
+  <defs>
+    <linearGradient id="tile" x1="22" y1="4" x2="100" y2="121" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65b7ff"/>
+      <stop offset=".48" stop-color="#3479fb"/>
+      <stop offset="1" stop-color="#1448cb"/>
+    </linearGradient>
+    <linearGradient id="page" x1="32" y1="48" x2="84" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#dbedff"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#1737b7" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2="0" y2="1">
+      <stop stop-color="#2469ec"/>
+      <stop offset="1" stop-color="#589aff"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="165%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#082f9f" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#tile)" stroke="url(#rim)" stroke-width="2"/>
+  <g filter="url(#soft)">
+    <rect x="32" y="24" width="64" height="54" rx="11" fill="#d9edff" opacity=".52"/>
+    <rect x="26" y="34" width="76" height="54" rx="11" fill="#e1f1ff" opacity=".78"/>
+    <rect x="20" y="44" width="88" height="58" rx="13" fill="url(#page)" stroke="#fff"/>
+    <path d="M78 44h16v33l-8-5.5-8 5.5z" fill="url(#ribbon)"/>
+    <circle cx="35" cy="58" r="3.5" fill="#3273ea"/>
+    <circle cx="46" cy="58" r="3.5" fill="#9cc4fc"/>
+    <path d="M35 75h28m-28 11h43" fill="none" stroke="#90b1e4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

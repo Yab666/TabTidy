@@ -1,0 +1,38 @@
+{
+  "name": "tabtidy",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A local-first Chrome and Edge bookmark manager with optional AI search, highlights and reversible cleanup.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build": "npm run build:wasm && npm run icons && tsc --noEmit && vite build",
+    "bench": "node benchmarks/run.mjs",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs",
+    "package": "npm run build && node scripts/package-zip.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "parse5": "7.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.317",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "fake-indexeddb": "6.2.4",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}

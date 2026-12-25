@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "TabTidy"
+  },
+  "description": {
+    "message": "Find and organize browser bookmarks, save highlights and read offline. Connect your own AI model if you choose."
+  },
+  "actionTitle": {
+    "message": "Open TabTidy"
+  },
+  "spotlight": {
+    "message": "Search bookmarks"
+  },
+  "excerpt": {
+    "message": "Save highlight to TabTidy"
+  }
+}

@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.18.0
+          cache: npm
+      - name: Validate the tag, manifest and changelog
+        run: node scripts/release-notes.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: npm ci
+      - run: cargo test --locked --manifest-path crates/tabtidy-engine/Cargo.toml
+      - run: npm run build:wasm
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run package
+      - name: Verify the tagged ZIP and publish its release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="release/tabtidy-${GITHUB_REF_NAME}-chromium.zip"
+          unzip -t "$zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --notes-file "$RUNNER_TEMP/notes.md" --title "TabTidy $GITHUB_REF_NAME"

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output & packaged artifacts
+dist/
+target/
+public/wasm/*.wasm
+tabtidy-mcp*.json
+release/
+*.zip
+*.crx
+
+# Test & coverage
+coverage/
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Local design review scratch
+.impeccable/
+
+
+# Isolated browser tests
+__pycache__/

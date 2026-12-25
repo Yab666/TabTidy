@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "TabTidy"
+  },
+  "description": {
+    "message": "搜索和整理浏览器收藏夹，保存重点摘录，离线阅读网页。可选用自己的 AI 模型。"
+  },
+  "actionTitle": {
+    "message": "打开 TabTidy"
+  },
+  "spotlight": {
+    "message": "搜索收藏"
+  },
+  "excerpt": {
+    "message": "摘录到 TabTidy"
+  }
+}
